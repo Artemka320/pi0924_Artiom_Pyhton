@@ -2,7 +2,8 @@ POST http://localhost:2525/imposters
 Content-Type: application/json
 
 {
-  "port": 4559,
+  "name": "Ex12",
+  "port": 4562,
   "protocol": "http",
   "stubs": [
     {
@@ -69,3 +70,6 @@ Content-Type: application/json
     }
   ]
 }
+
+###
+DELETE http://localhost:2525/imposters/4559

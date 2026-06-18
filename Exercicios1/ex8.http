@@ -1,10 +1,24 @@
+POST http://localhost:2525/imposters
+Content-Type: application/json
+
 {
+  "name": "Ex8",
+  "port": 4556,
+  "protocol": "http",
+  "stubs": [
+    {
       "predicates": [
         {
           "and": [
-            { "equals": { "method": "POST", "path": "/api/temperature" } },
+            { "equals": { "method": "POST", "path": "/api/temperatura" } },
             { "equals": { "headers": { "Content-Type": "application/json" } } },
-            { "not": { "contains": { "body": "\"value\"" } } }
+            {
+              "not": {
+                "contains": {
+                  "body": "value"
+                }
+              }
+            }
           ]
         }
       ],
@@ -12,12 +26,20 @@
         {
           "is": {
             "statusCode": 400,
-            "headers": { "Content-Type": "application/json" },
+            "headers": {
+              "Content-Type": "application/json"
+            },
             "body": {
               "error": "missing_field",
-              "message": "O campo 'value' é obrigatório"
+              "field": "value",
+              "message": "O campo value é obrigatório"
             }
           }
         }
       ]
     }
+  ]
+}
+
+###
+DELETE http://localhost:2525/imposters/4556

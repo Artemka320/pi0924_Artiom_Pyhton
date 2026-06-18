@@ -3,7 +3,7 @@ Content-Type: application/json
 
 {
   "name": "Ex6",
-  "port": 4553,
+  "port": 4554,
   "protocol": "http",
   "stubs": [
     {
@@ -46,3 +46,6 @@ Content-Type: application/json
 {
   "email":"exists@example.com"
 }
+
+###
+DELETE http://localhost:2525/imposters/4553

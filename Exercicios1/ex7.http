@@ -1,9 +1,24 @@
+POST http://localhost:2525/imposters
+Content-Type: application/json
+
 {
+  "name": "Ex7",
+  "port": 4555,
+  "protocol": "http",
+  "stubs": [
+    {
       "predicates": [
         {
           "and": [
             { "equals": { "method": "POST", "path": "/api/users" } },
-            { "equals": { "headers": { "Content-Type": "application/json" } } }
+            { "equals": { "headers": { "Content-Type": "application/json" } } },
+            {
+              "not": {
+                "equals": {
+                  "body": { "email": "exists@example.com" }
+                }
+              }
+            }
           ]
         }
       ],
@@ -24,3 +39,8 @@
         }
       ]
     }
+  ]
+}
+
+###
+DELETE http://localhost:2525/imposters/4555

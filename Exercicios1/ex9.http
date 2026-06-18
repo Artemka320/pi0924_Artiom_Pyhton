@@ -1,10 +1,22 @@
+POST http://localhost:2525/imposters
+Content-Type: application/json
+
 {
+  "name": "Ex9",
+  "port": 4559,
+  "protocol": "http",
+  "stubs": [
+    {
       "predicates": [
         {
           "and": [
-            { "equals": { "method": "POST", "path": "/api/temperature" } },
+            { "equals": { "method": "POST", "path": "/api/temperatura" } },
             { "equals": { "headers": { "Content-Type": "application/json" } } },
-            { "contains": { "body": "\"value\"" } }
+            {
+              "contains": {
+                "body": "value"
+              }
+            }
           ]
         }
       ],
@@ -12,12 +24,20 @@
         {
           "is": {
             "statusCode": 201,
-            "headers": { "Content-Type": "application/json" },
+            "headers": {
+              "Content-Type": "application/json"
+            },
             "body": {
+              "id": "temp_67890",
               "status": "created",
-              "message": "Medição registada com sucesso"
+              "message": "Medição de temperatura registada com sucesso"
             }
           }
         }
       ]
     }
+  ]
+}
+
+###
+DELETE http://localhost:2525/imposters/4559
